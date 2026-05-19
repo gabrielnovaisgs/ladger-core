@@ -46,7 +46,7 @@ The revised model reflects this: a `Journal` is the aggregate that owns N legs
 - [x] `Account` — has an id, name, type (ASSET | LIABILITY | EQUITY | REVENUE | 
       EXPENSE), currency, and status (ACTIVE | CLOSED).
 
-- [ ] `Entry` — a single leg of a journal entry. Has:
+- [x] `Entry` — a single leg of a journal entry. Has:
       - a reference to an Account
       - a direction (DEBIT | CREDIT)
       - a Money value object (amount + currency)

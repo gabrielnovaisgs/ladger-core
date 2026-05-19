@@ -49,6 +49,7 @@ export class Account {
 
 
 export class AccountId {
+  private readonly __brand: 'AccountId' = 'AccountId';
   private constructor(
     public readonly value: string,
   ) {}
