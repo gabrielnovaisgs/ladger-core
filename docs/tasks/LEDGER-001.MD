@@ -54,7 +54,7 @@ The revised model reflects this: a `Journal` is the aggregate that owns N legs
       A Entry is immutable once created — it has no behavior of its own.
       It is always owned by a Journal; it cannot exist in isolation.
 
-- [ ] `Journal` — the aggregate root. Groups two or more Entries into a 
+- [x] `Journal` — the aggregate root. Groups two or more Entries into a 
       single business operation. Has:
       - a unique id
       - a list of Entries (minimum 2, no upper limit)
@@ -79,17 +79,17 @@ The revised model reflects this: a `Journal` is the aggregate that owns N legs
 
 **Invariants explicitly enforced (throw domain errors, not HTTP errors):**
 
-- [ ] A Journal must have at least two JournalLines.
-- [ ] A Journal must have at least one DEBIT leg and one CREDIT leg.
-- [ ] The sum of all DEBIT amounts must equal the sum of all CREDIT amounts.
+- [x] A Journal must have at least two JournalLines.
+- [x] A Journal must have at least one DEBIT leg and one CREDIT leg.
+- [x] The sum of all DEBIT amounts must equal the sum of all CREDIT amounts.
       Equivalently: the algebraic sum of all legs (debits positive, credits 
       negative) must be exactly zero. No floating point — integer cents only.
-- [ ] All JournalLines within a Journal must share the same currency.
+- [x] All JournalLines within a Journal must share the same currency.
       Cross-currency journals are out of scope for this card.
-- [ ] A Journal in POSTED status cannot be posted again.
-- [ ] A Journal in VOIDED status cannot be voided again.
-- [ ] A Journal in VOIDED status cannot be posted.
-- [ ] A PENDING Journal cannot have a postedAt timestamp.
+- [x] A Journal in POSTED status cannot be posted again.
+- [x] A Journal in VOIDED status cannot be voided again.
+- [x] A Journal in VOIDED status cannot be posted.
+- [x] A PENDING Journal cannot have a postedAt timestamp.
 - [x] Money arithmetic is only valid between same-currency values.
 - [x] Account amounts are always stored as integers (cents), never floats.
 

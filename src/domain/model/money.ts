@@ -46,4 +46,12 @@ export class Money {
   public equals(other: Money): boolean {
     return this.amount === other.amount && this.currency === other.currency;
   }
+
+  public getAmount(): number {
+    return this.amount;
+  }
+
+  public getCurrency(): Currency {
+    return this.currency;
+  }
 }
