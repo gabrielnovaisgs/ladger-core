@@ -97,24 +97,24 @@ The revised model reflects this: a `Journal` is the aggregate that owns N legs
 
 **Domain events defined (types only — no infrastructure yet):**
 
-- [ ] `AccountOpened`        { accountId, name, type, currency, openedAt }
-- [ ] `AccountClosed`        { accountId, closedAt, reason? }
-- [ ] `JournalCreated`       { journalId, lines, description, metadata, 
+- [x] `AccountOpened`        { accountId, name, type, currency, openedAt }
+- [x] `AccountClosed`        { accountId, closedAt, reason? }
+- [x] `JournalCreated`       { journalId, lines, description, metadata, 
                                idempotencyKey, createdAt }
-- [ ] `JournalPosted`        { journalId, postedAt }
-- [ ] `JournalVoided`        { journalId, voidedAt, reason }
-- [ ] `BalanceSnapshotCreated` { accountId, currency, amount, asOf }
+- [x] `JournalPosted`        { journalId, postedAt }
+- [x] `JournalVoided`        { journalId, voidedAt, reason }
+- [x] `BalanceSnapshotCreated` { accountId, currency, amount, asOf }
 
 **Tests covering all invariants:**
 
-- [ ] Unit tests for each entity and value object using Vitest.
-- [ ] Explicit test cases for compound entries (1 debit : N credits, 
+- [x] Unit tests for each entity and value object using Vitest.
+- [x] Explicit test cases for compound entries (1 debit : N credits, 
       N debits : 1 credit, N debits : M credits).
-- [ ] Explicit test cases for each invariant violation — each must throw 
+- [x] Explicit test cases for each invariant violation — each must throw 
       the correct domain error with a meaningful message.
-- [ ] At least one property-based test (fast-check) asserting that any 
+- [x] At least one property-based test (fast-check) asserting that any 
       combination of JournalLines accepted by the domain always sums to zero.
-- [ ] At least one property-based test asserting that Money arithmetic 
+- [x] At least one property-based test asserting that Money arithmetic 
       never produces fractional cents regardless of input.
 ---
 

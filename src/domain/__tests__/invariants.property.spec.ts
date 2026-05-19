@@ -1,1 +1,0 @@
-// invariants.property.spec.ts

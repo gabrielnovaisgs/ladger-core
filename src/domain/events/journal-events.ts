@@ -1,0 +1,46 @@
+import type { IDomainEvent } from "./idomain-event";
+
+export class JournalCreatedEvent implements IDomainEvent {
+  public readonly eventName = "JournalCreated";
+  public readonly occurredAt: Date;
+  public readonly aggregateId: string;
+
+  constructor(
+    public readonly journalId: string,
+    public readonly lines: Array<{
+      accountId: string;
+      direction: "DEBIT" | "CREDIT";
+      amount: number; // Inteiro em centavos
+      currency: string;
+      index: number;
+    }>,
+    public readonly description: string,
+    public readonly idempotencyKey: string,
+    public readonly metadata?: Record<string, any>
+  ) {
+    this.aggregateId = journalId;
+    this.occurredAt = new Date();
+  }
+}
+
+export class JournalPostedEvent implements IDomainEvent {
+  public readonly eventName = "JournalPosted";
+  public readonly occurredAt: Date;
+  public readonly aggregateId: string;
+
+  constructor(journalId: string, public readonly postedAt: Date) {
+    this.aggregateId = journalId;
+    this.occurredAt = new Date();
+  }
+}
+
+export class JournalVoidedEvent implements IDomainEvent {
+  public readonly eventName = "JournalVoided";
+  public readonly occurredAt: Date;
+  public readonly aggregateId: string;
+
+  constructor(public readonly payload: { journalId: string, reason: string, voidedAt: Date}) {
+    this.aggregateId = payload.journalId;
+    this.occurredAt = new Date();
+  }
+}
