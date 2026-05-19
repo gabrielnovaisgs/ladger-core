@@ -2,6 +2,7 @@ import type { IDomainEvent } from "./idomain-event";
 
 export class JournalCreatedEvent implements IDomainEvent {
   public readonly eventName = "JournalCreated";
+  public readonly version = 1;
   public readonly occurredAt: Date;
   public readonly aggregateId: string;
 
@@ -27,6 +28,7 @@ export class JournalPostedEvent implements IDomainEvent {
   public readonly eventName = "JournalPosted";
   public readonly occurredAt: Date;
   public readonly aggregateId: string;
+  public readonly version = 1;
 
   constructor(journalId: string, public readonly postedAt: Date) {
     this.aggregateId = journalId;
@@ -38,7 +40,7 @@ export class JournalVoidedEvent implements IDomainEvent {
   public readonly eventName = "JournalVoided";
   public readonly occurredAt: Date;
   public readonly aggregateId: string;
-
+  public readonly version = 1;
   constructor(public readonly payload: { journalId: string, reason: string, voidedAt: Date}) {
     this.aggregateId = payload.journalId;
     this.occurredAt = new Date();
