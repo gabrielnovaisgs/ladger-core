@@ -31,7 +31,7 @@ be broken, and what events does the domain emit?
       Has a description, metadata, and a status (PENDING | POSTED | VOIDED).
 - [ ] `Balance` — a read model. Has an account reference, a currency, a
       calculated amount, and a `as_of` timestamp.
-- [ ] `Money` — a value object. Has an amount (integer, in cents — never float)
+- [x] `Money` — a value object. Has an amount (integer, in cents — never float)
       and a currency code (ISO 4217). Exposes add(), subtract(), equals() and
       guards against cross-currency arithmetic.
 
@@ -41,8 +41,8 @@ be broken, and what events does the domain emit?
 - [ ] The sum of all legs in an entry must be zero.
 - [ ] A journal cannot be posted if any of its entries violate the above.
 - [ ] A voided journal cannot be voided again.
-- [ ] Money arithmetic is only valid between same-currency values.
-- [ ] Account amounts are always stored as integers (cents), never floats.
+- [x] Money arithmetic is only valid between same-currency values.
+- [x] Account amounts are always stored as integers (cents), never floats.
 
 **Domain events defined (types only, no infrastructure yet):**
 
@@ -109,7 +109,7 @@ src/
 ### Definition of done
 
 - [ ] Todos os acceptance criteria acima atendidos
-- [ ] Zero dependências externas no diretório `src/domain/`
+- [x] Zero dependências externas no diretório `src/domain/`
       (sem NestJS, sem Prisma, sem nada — domínio puro)
 - [ ] Todos os testes passando com cobertura > 90% nas classes de domínio
 - [ ] ADR-001 escrito em `docs/adr/001-double-entry-event-sourcing.md`
