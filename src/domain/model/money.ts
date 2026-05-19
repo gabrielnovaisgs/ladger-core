@@ -1,10 +1,13 @@
-import { AmountMustBeAnIntegerError, CurrencyMismatchError } from "../errors/money-errors";
+  import { AmountMustBeAnIntegerError, CurrencyMismatchError } from "../errors/money-errors";
 
 // money.ts
-type Currency = "BRL" | "USD" | "EUR";
+export enum Currency {
+  BRL = "BRL",
+  USD = "USD",
+  EUR = "EUR"
+}
 
 export class Money {
-  private static readonly ISO_CURRENCIES = ["BRL", "USD", "EUR"];
   private constructor(
     private readonly amount: number,
     private readonly currency: Currency,

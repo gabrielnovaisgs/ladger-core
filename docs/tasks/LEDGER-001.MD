@@ -18,47 +18,104 @@ be broken, and what events does the domain emit?
 
 ---
 
+### Core concept change from initial design
+
+The original design modeled `Entry` as a pair (one debit leg + one credit leg). 
+This is too restrictive. Real financial operations are often *compound*: a single 
+business event may debit one account and credit multiple accounts (or vice versa), 
+as long as the total sum is zero.
+
+Example — marketplace payment split of R$ 100:
+
+  Debit:  Buyer account            R$ 100.00
+  Credit: Seller account           R$  93.00
+  Credit: Platform fee account     R$   7.00
+  ──────────────────────────────────────────
+  Sum:                             R$   0.00 ✓
+
+This is one Journal with three legs — not two separate Journals.
+
+The revised model reflects this: a `Journal` is the aggregate that owns N legs 
+(`JournalLine`) and enforces the zero-sum invariant across all of them.
+---
+
 ### Acceptance criteria
 
 **Domain entities modeled in pure TypeScript (no external dependencies):**
 
-- [ ] `Account` — has an id, name, type (ASSET | LIABILITY | EQUITY | REVENUE |
-      EXPENSE), currency, and status (ACTIVE | CLOSED)
-- [ ] `Entry` — has two legs (debit + credit), a reference to a journal, a
-      timestamp, and an idempotency key. Debit amount + credit amount must always
-      equal zero.
-- [ ] `Journal` — groups one or more entries into a single business operation.
-      Has a description, metadata, and a status (PENDING | POSTED | VOIDED).
-- [ ] `Balance` — a read model. Has an account reference, a currency, a
-      calculated amount, and a `as_of` timestamp.
+- [x] `Account` — has an id, name, type (ASSET | LIABILITY | EQUITY | REVENUE | 
+      EXPENSE), currency, and status (ACTIVE | CLOSED).
+
+- [ ] `Entry` — a single leg of a journal entry. Has:
+      - a reference to an Account
+      - a direction (DEBIT | CREDIT)
+      - a Money value object (amount + currency)
+      - a position index (ordering within the journal)
+      A Entry is immutable once created — it has no behavior of its own.
+      It is always owned by a Journal; it cannot exist in isolation.
+
+- [ ] `Journal` — the aggregate root. Groups two or more Entries into a 
+      single business operation. Has:
+      - a unique id
+      - a list of Entries (minimum 2, no upper limit)
+      - a description and an optional metadata map
+      - an idempotency key (prevents duplicate journals on retry)
+      - a status (PENDING | POSTED | VOIDED)
+      - createdAt and postedAt timestamps
+      Enforces all invariants (see below) before transitioning to POSTED.
+
+- [ ] `Balance` — a read model (not an aggregate). Has:
+      - a reference to an Account
+      - a currency code (ISO 4217)
+      - a calculated amount in cents (derived from posted JournalLines)
+      - an `asOf` timestamp
+      Balance is never written directly — it is always derived from the 
+      event stream.
+
 - [x] `Money` — a value object. Has an amount (integer, in cents — never float)
       and a currency code (ISO 4217). Exposes add(), subtract(), equals() and
       guards against cross-currency arithmetic.
 
+
 **Invariants explicitly enforced (throw domain errors, not HTTP errors):**
 
-- [ ] An entry must have exactly two legs: one debit and one credit.
-- [ ] The sum of all legs in an entry must be zero.
-- [ ] A journal cannot be posted if any of its entries violate the above.
-- [ ] A voided journal cannot be voided again.
+- [ ] A Journal must have at least two JournalLines.
+- [ ] A Journal must have at least one DEBIT leg and one CREDIT leg.
+- [ ] The sum of all DEBIT amounts must equal the sum of all CREDIT amounts.
+      Equivalently: the algebraic sum of all legs (debits positive, credits 
+      negative) must be exactly zero. No floating point — integer cents only.
+- [ ] All JournalLines within a Journal must share the same currency.
+      Cross-currency journals are out of scope for this card.
+- [ ] A Journal in POSTED status cannot be posted again.
+- [ ] A Journal in VOIDED status cannot be voided again.
+- [ ] A Journal in VOIDED status cannot be posted.
+- [ ] A PENDING Journal cannot have a postedAt timestamp.
 - [x] Money arithmetic is only valid between same-currency values.
 - [x] Account amounts are always stored as integers (cents), never floats.
 
-**Domain events defined (types only, no infrastructure yet):**
+---
 
-- [ ] `AccountOpened`
-- [ ] `AccountClosed`
-- [ ] `JournalCreated`
-- [ ] `EntryPosted`
-- [ ] `JournalVoided`
-- [ ] `BalanceSnapshotCreated`
+**Domain events defined (types only — no infrastructure yet):**
+
+- [ ] `AccountOpened`        { accountId, name, type, currency, openedAt }
+- [ ] `AccountClosed`        { accountId, closedAt, reason? }
+- [ ] `JournalCreated`       { journalId, lines, description, metadata, 
+                               idempotencyKey, createdAt }
+- [ ] `JournalPosted`        { journalId, postedAt }
+- [ ] `JournalVoided`        { journalId, voidedAt, reason }
+- [ ] `BalanceSnapshotCreated` { accountId, currency, amount, asOf }
 
 **Tests covering all invariants:**
 
 - [ ] Unit tests for each entity and value object using Vitest.
-- [ ] At least one property-based test (fast-check) validating that the
-      sum of all entry legs is always zero regardless of input.
-
+- [ ] Explicit test cases for compound entries (1 debit : N credits, 
+      N debits : 1 credit, N debits : M credits).
+- [ ] Explicit test cases for each invariant violation — each must throw 
+      the correct domain error with a meaningful message.
+- [ ] At least one property-based test (fast-check) asserting that any 
+      combination of JournalLines accepted by the domain always sums to zero.
+- [ ] At least one property-based test asserting that Money arithmetic 
+      never produces fractional cents regardless of input.
 ---
 
 ### Out of scope for this card
