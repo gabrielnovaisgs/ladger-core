@@ -64,7 +64,7 @@ The revised model reflects this: a `Journal` is the aggregate that owns N legs
       - createdAt and postedAt timestamps
       Enforces all invariants (see below) before transitioning to POSTED.
 
-- [ ] `Balance` — a read model (not an aggregate). Has:
+- [x] `Balance` — a read model (not an aggregate). Has:
       - a reference to an Account
       - a currency code (ISO 4217)
       - a calculated amount in cents (derived from posted JournalLines)
