@@ -43,6 +43,7 @@ export class Journal {
     public readonly lines: Entry[],
     public readonly description: string,
     public status: JournalStatus,
+    public readonly idempotencyKey: string,
     public readonly metadata?: Record<string, any>
   ) {
     this.createdAt = new Date();
@@ -52,15 +53,15 @@ export class Journal {
     id: JournalId,
     lines: Entry[],
     description: string,
+    idempotencyKey: string,
     metadata?: Record<string, any>
   ): Journal {
-    
     return new Journal(
       id,
       lines,
       description,
-
       JournalStatus.PENDING,
+      idempotencyKey,
       metadata
     );
   }

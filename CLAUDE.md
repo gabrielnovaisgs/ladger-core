@@ -1,3 +1,6 @@
+always use de version node version in .nvmrc file
+- Use `nvm use` before running any command
+
 Default to using Bun instead of Node.js.
 
 - Use `bun <file>` instead of `node <file>` or `ts-node <file>`
