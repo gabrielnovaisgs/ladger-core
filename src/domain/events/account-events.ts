@@ -15,7 +15,7 @@ export class AccountClosedEvent implements IDomainEvent {
   readonly eventName = "AccountClosed";
   readonly occurredAt: Date;
   readonly aggregateId: string;
-  constructor(payload: { accountId: string; closedAt: Date, reason?: string}) {
+  constructor(public readonly payload: { accountId: string; closedAt: Date, reason?: string}) {
     this.aggregateId = payload.accountId;
     this.occurredAt = new Date();
   }

@@ -168,7 +168,7 @@ src/
 - [ ] Todos os acceptance criteria acima atendidos
 - [x] Zero dependências externas no diretório `src/domain/`
       (sem NestJS, sem Prisma, sem nada — domínio puro)
-- [ ] Todos os testes passando com cobertura > 90% nas classes de domínio
+- [x] Todos os testes passando com cobertura > 90% nas classes de domínio
 - [ ] ADR-001 escrito em `docs/adr/001-double-entry-event-sourcing.md`
       explicando por que event sourcing em vez de state-based ledger
 - [ ] PR aberto com descrição linkando este card e o ADR
