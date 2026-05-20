@@ -123,7 +123,7 @@ accounts
 
 **Repositórios (interfaces no domínio, implementação em infra):**
 
-- [ ] `JournalRepository` — interface em `src/domain/`:
+- [x] `JournalRepository` — interface em `src/domain/`:
 ```typescript
       interface JournalRepository {
         save(journal: Journal): Promise<void>
@@ -132,7 +132,7 @@ accounts
       }
 ```
 
-- [ ] `AccountRepository` — interface em `src/domain/`:
+- [x] `AccountRepository` — interface em `src/domain/`:
 ```typescript
       interface AccountRepository {
         save(account: Account): Promise<void>
@@ -140,7 +140,7 @@ accounts
       }
 ```
 
-- [ ] `EventStore` — interface em `src/domain/`:
+- [x] `EventStore` — interface em `src/domain/`:
 ```typescript
       interface EventStore {
         append(journalId: JournalId, events: DomainEvent[]): Promise<void>
