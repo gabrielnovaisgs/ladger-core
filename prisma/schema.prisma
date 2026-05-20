@@ -5,7 +5,7 @@
 
 generator client {
   provider = "prisma-client"
-  output   = "../src/generated/prisma"
+  output   = "./generated"
 }
 
 datasource db {
@@ -96,7 +96,7 @@ model Accounts {
   status    AccountStatus @default(ACTIVE)
   metadata  Json          @db.JsonB
   createdAt DateTime      @default(now()) @map("created_at")
-  closedAt  DateTime      @map("closed_at")
+  closedAt  DateTime?     @map("closed_at")
   entries   Entries[]
 
   @@map("accounts")

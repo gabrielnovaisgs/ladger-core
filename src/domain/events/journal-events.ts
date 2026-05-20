@@ -1,5 +1,20 @@
 import type { IDomainEvent } from "./idomain-event";
 
+export type JournalEntryLine = {
+  accountId: string;
+  direction: "DEBIT" | "CREDIT";
+  amount: number; // integer in cents
+  currency: string;
+  index: number;
+};
+
+export type JournalCreatedPayload = {
+  lines: JournalEntryLine[];
+  description: string;
+  idempotencyKey: string;
+  metadata?: Record<string, unknown>;
+};
+
 export class JournalCreatedEvent implements IDomainEvent {
   public readonly eventName = "JournalCreated";
   public readonly version = 1;
@@ -8,19 +23,22 @@ export class JournalCreatedEvent implements IDomainEvent {
 
   constructor(
     public readonly journalId: string,
-    public readonly lines: Array<{
-      accountId: string;
-      direction: "DEBIT" | "CREDIT";
-      amount: number; // Inteiro em centavos
-      currency: string;
-      index: number;
-    }>,
+    public readonly lines: JournalEntryLine[],
     public readonly description: string,
     public readonly idempotencyKey: string,
-    public readonly metadata?: Record<string, any>
+    public readonly metadata?: Record<string, unknown>
   ) {
     this.aggregateId = journalId;
     this.occurredAt = new Date();
+  }
+
+  toPayload(): JournalCreatedPayload {
+    return {
+      lines: this.lines,
+      description: this.description,
+      idempotencyKey: this.idempotencyKey,
+      metadata: this.metadata,
+    };
   }
 }
 
@@ -34,6 +52,12 @@ export class JournalPostedEvent implements IDomainEvent {
     this.aggregateId = journalId;
     this.occurredAt = new Date();
   }
+  toPayload() {
+    return {
+      postedAt: this.postedAt,
+      version: this.version,
+    }
+  }
 }
 
 export class JournalVoidedEvent implements IDomainEvent {
@@ -44,5 +68,8 @@ export class JournalVoidedEvent implements IDomainEvent {
   constructor(public readonly payload: { journalId: string, reason: string, voidedAt: Date}) {
     this.aggregateId = payload.journalId;
     this.occurredAt = new Date();
+  }
+  toPayload() {
+    return {...this.payload, version: this.version}
   }
 }

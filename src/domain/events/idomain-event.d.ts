@@ -3,4 +3,6 @@ export interface IDomainEvent {
   readonly aggregateId: string;
   readonly occurredAt: Date;
   readonly version: number;
+
+  toPayload(): InputJsonObject
 }
