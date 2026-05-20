@@ -79,7 +79,7 @@ CREATE TABLE "accounts" (
     "status" "AccountStatus" NOT NULL DEFAULT 'ACTIVE',
     "metadata" JSONB NOT NULL,
     "created_at" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    "closed_at" TIMESTAMP(3) NOT NULL,
+    "closed_at" TIMESTAMP(3),
 
     CONSTRAINT "accounts_pkey" PRIMARY KEY ("id")
 );

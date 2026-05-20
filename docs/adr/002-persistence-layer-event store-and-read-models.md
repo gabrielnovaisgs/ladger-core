@@ -117,7 +117,7 @@ accounts
       tipos corretos (BigInt para amounts, Json para JSONB, etc.)
 - [x] `journal_events.sequence` configurado com autoincrement global 
       (usar `BigInt @default(autoincrement())`)
-- [ ] Constraints CHECK do Prisma onde suportado; os demais via migration SQL raw
+- [x] Constraints CHECK do Prisma onde suportado; os demais via migration SQL raw
 - [x] Migration inicial gerada e aplicável com `prisma migrate dev`
 
 
@@ -149,7 +149,7 @@ accounts
       }
 ```
 
-- [ ] Implementações Prisma em `src/infra/persistence/`:
+- [x] Implementações Prisma em `src/infra/persistence/`:
       - `PrismaJournalRepository`
       - `PrismaAccountRepository`
       - `PrismaEventStore`
@@ -171,7 +171,7 @@ accounts
 - [ ] `PrismaJournalRepository.save()` verifica `idempotency_keys` antes 
       de persistir. Se a key já existe, retorna o Journal existente sem 
       criar duplicata. Usar `upsert` ou transaction com `SELECT FOR UPDATE`.
-- [ ] `expires_at` da idempotency key configurável via parâmetro 
+- [x] `expires_at` da idempotency key configurável via parâmetro 
       (default: 24 horas).
 
 **Testes:**
