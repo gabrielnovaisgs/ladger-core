@@ -1,5 +1,23 @@
 import type { IDomainEvent } from "./idomain-event";
 
+
+
+
+
+export enum JournalEventType {
+  JournalCreated = "JournalCreated",
+  JournalPosted = "JournalPosted",
+  JournalVoided = "JournalVoided",
+}
+
+export type JournalCreatedPayload = {
+  lines: JournalEntryLine[];
+  description: string;
+  idempotencyKey: string;
+  metadata?: Record<string, unknown>;
+  version: number;
+};
+
 export type JournalEntryLine = {
   accountId: string;
   direction: "DEBIT" | "CREDIT";
@@ -7,21 +25,6 @@ export type JournalEntryLine = {
   currency: string;
   index: number;
 };
-
-export type JournalCreatedPayload = {
-  journalId: string;
-  lines: JournalEntryLine[];
-  description: string;
-  idempotencyKey: string;
-  occurredAt: string;
-  metadata?: Record<string, unknown>;
-};
-
-export enum JournalEventType {
-  JournalCreated = "JournalCreated",
-  JournalPosted = "JournalPosted",
-  JournalVoided = "JournalVoided",
-}
 
 export class JournalCreatedEvent implements IDomainEvent {
   public readonly eventName: JournalEventType = JournalEventType.JournalCreated;
@@ -42,15 +45,19 @@ export class JournalCreatedEvent implements IDomainEvent {
 
   toPayload(): JournalCreatedPayload {
     return {
-      journalId: this.journalId,
       lines: this.lines,
       description: this.description,
       idempotencyKey: this.idempotencyKey,
-      occurredAt: this.occurredAt.toISOString(),
-      metadata: this.metadata,
+      metadata: this.metadata ?? {},
+      version: this.version,
     };
   }
 }
+
+export type JournalPostedPayload = {
+  postedAt: Date;
+  version: number;
+};
 
 export class JournalPostedEvent implements IDomainEvent {
   public readonly eventName = JournalEventType.JournalPosted;
@@ -62,13 +69,20 @@ export class JournalPostedEvent implements IDomainEvent {
     this.aggregateId = journalId;
     this.occurredAt = new Date();
   }
-  toPayload() {
+  toPayload(): JournalPostedPayload {
     return {
       postedAt: this.postedAt,
       version: this.version,
     }
   }
 }
+
+export type JournalVoidedPayload = {
+  journalId: string;
+  reason: string;
+  voidedAt: Date;
+  version: number;
+};
 
 export class JournalVoidedEvent implements IDomainEvent {
   public readonly eventName = JournalEventType.JournalVoided;
@@ -79,7 +93,7 @@ export class JournalVoidedEvent implements IDomainEvent {
     this.aggregateId = payload.journalId;
     this.occurredAt = new Date();
   }
-  toPayload() {
+  toPayload(): JournalVoidedPayload {
     return {...this.payload, version: this.version}
   }
 }

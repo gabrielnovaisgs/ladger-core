@@ -19,6 +19,7 @@ export default defineConfig({
         },
         test: {
           name: {label:"infra", color:"blue"},
+          fileParallelism: false,
           include: ['src/infra/**/*.{test,spec}.{ts,tsx}'],
           globalSetup: ['./src/infra/infra-setup-test.ts'],
 

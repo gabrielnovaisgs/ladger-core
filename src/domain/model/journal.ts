@@ -89,7 +89,7 @@ export class Journal {
   }
 
   public static reconstruct(
-    rows: { eventType: string; payload: Record<string, unknown>; occurredAt: Date }[]
+    rows: { journalId: string, eventType: string; payload: Record<string, unknown>; occurredAt: Date }[]
   ): Journal | null {
     let journal: Journal | null = null;
 
@@ -105,7 +105,7 @@ export class Journal {
           )
         );
         journal = new Journal(
-          JournalId.fromString(p.journalId),
+          JournalId.fromString(row.journalId),
           lines,
           p.description,
           JournalStatus.PENDING,

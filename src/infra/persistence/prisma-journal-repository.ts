@@ -59,6 +59,7 @@ export class PrismaJournalRepository implements JournalRepository {
 
     return Journal.reconstruct(
       rows.map((r) => ({
+        journalId: r.journalId,
         eventType: r.eventType,
         payload: r.payload as Record<string, unknown>,
         occurredAt: r.occurredAt,

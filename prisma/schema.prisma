@@ -20,7 +20,7 @@ model JournalEvents {
   payload    Json     @db.JsonB
   metadata   Json     @db.JsonB
   sequence   BigInt   @unique @default(autoincrement())
-  occurredAt DateTime @default(now()) @map("occurred_at")
+  occurredAt DateTime @map("occurred_at") @db.Timestamptz(6)
 
   @@index([journalId, sequence])
   @@map("journal_events")

@@ -23,7 +23,6 @@ describe("JournalRepository", () => {
     expect(saved!.journalId).toEqual(journal.id.value);
     expect(saved!.eventType).toEqual(JournalEventType.JournalCreated);
     expect(saved!.payload).toMatchObject({
-      journalId: journal.id.value,
       description: journal.description,
       idempotencyKey: journal.idempotencyKey,
       lines: journal.lines.map((line, i) => ({

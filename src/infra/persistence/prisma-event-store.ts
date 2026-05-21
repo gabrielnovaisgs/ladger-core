@@ -40,10 +40,15 @@ export class PrismaEventStore implements EventStoreRepository {
       where: { sequence: { gt: sequence } },
       orderBy: { sequence: "asc" },
       select: {
+        id: true,
         payload: true,
+        sequence: true,
+        eventType: true,
+        metadata: true,
+        occurredAt: true,
+        journalId: true
       }
     });
-
     return rows.map((row) => PrismaEventStoreMapper.toDomain(row));
   }
 }
