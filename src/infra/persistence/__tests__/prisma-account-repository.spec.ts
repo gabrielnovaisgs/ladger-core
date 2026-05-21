@@ -1,10 +1,10 @@
 import { beforeEach, it, describe, expect } from "vitest";
 import { dbClean } from "@/infra/persistence/__tests__/db-commands";
 import { makeAccount, makeAccountId } from "@/domain/__tests__/factories/account.factory";
-import { PrismaAccountRepository } from "./prisma-account-repository";
-import { prisma } from "./prisma";
+import { PrismaAccountRepository } from "../prisma-account-repository";
+import { prisma } from "../prisma";
 import { AccountStatus } from "@domain/model/account";
-import { STATUS_PERSISTENCE_TO_DOMAIN_MAP } from "./prisma-account-mapper";
+import { STATUS_PERSISTENCE_TO_DOMAIN_MAP } from "../prisma-account-mapper";
 
 beforeEach(async () => {
   await dbClean();
