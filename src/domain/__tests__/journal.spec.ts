@@ -173,4 +173,121 @@ describe("Journal", () => {
       expect(() => journal.post()).toThrow(VoidedJournalCannotBePostedError);
     });
   });
+
+  describe("reconstruct", () => {
+    it("should return null if rows are empty", () => {
+      expect(Journal.reconstruct([])).toBeNull();
+    });
+
+    it("should reconstruct a PENDING journal from JournalCreated event", () => {
+      const journalId = JournalId.generate().value;
+      const occurredAt = new Date();
+      
+      const rows = [
+        {
+          journalId,
+          eventType: "JournalCreated",
+          occurredAt,
+          payload: {
+            lines: [
+              { accountId: account1.value, direction: "DEBIT", amount: 1000, currency: "BRL", index: 0 },
+              { accountId: account2.value, direction: "CREDIT", amount: 1000, currency: "BRL", index: 1 },
+            ],
+            description: "Test reconstruct",
+            idempotencyKey: "idem-rec-1",
+            metadata: { foo: "bar" },
+            version: 1
+          }
+        }
+      ];
+
+      const journal = Journal.reconstruct(rows);
+
+      expect(journal).not.toBeNull();
+      expect(journal!.id.value).toBe(journalId);
+      expect(journal!.status).toBe(JournalStatus.PENDING);
+      expect(journal!.description).toBe("Test reconstruct");
+      expect(journal!.idempotencyKey).toBe("idem-rec-1");
+      expect(journal!.metadata).toEqual({ foo: "bar" });
+      expect(journal!.createdAt).toEqual(occurredAt);
+      expect(journal!.lines).toHaveLength(2);
+    });
+
+    it("should reconstruct a POSTED journal from JournalCreated and JournalPosted events", () => {
+      const journalId = JournalId.generate().value;
+      const createdDate = new Date("2026-05-21T10:00:00Z");
+      const postedDate = new Date("2026-05-21T10:05:00Z");
+      
+      const rows = [
+        {
+          journalId,
+          eventType: "JournalCreated",
+          occurredAt: createdDate,
+          payload: {
+            lines: [
+              { accountId: account1.value, direction: "DEBIT", amount: 1000, currency: "BRL", index: 0 },
+              { accountId: account2.value, direction: "CREDIT", amount: 1000, currency: "BRL", index: 1 },
+            ],
+            description: "Test reconstruct posted",
+            idempotencyKey: "idem-rec-2",
+            version: 1
+          }
+        },
+        {
+          journalId,
+          eventType: "JournalPosted",
+          occurredAt: postedDate,
+          payload: {
+            postedAt: postedDate.toISOString(),
+            version: 2
+          }
+        }
+      ];
+
+      const journal = Journal.reconstruct(rows);
+
+      expect(journal).not.toBeNull();
+      expect(journal!.status).toBe(JournalStatus.POSTED);
+      expect(journal!.postedAt).toEqual(postedDate);
+    });
+
+    it("should reconstruct a VOIDED journal from JournalCreated and JournalVoided events", () => {
+      const journalId = JournalId.generate().value;
+      const createdDate = new Date();
+      const voidedDate = new Date();
+      
+      const rows = [
+        {
+          journalId,
+          eventType: "JournalCreated",
+          occurredAt: createdDate,
+          payload: {
+            lines: [
+              { accountId: account1.value, direction: "DEBIT", amount: 1000, currency: "BRL", index: 0 },
+              { accountId: account2.value, direction: "CREDIT", amount: 1000, currency: "BRL", index: 1 },
+            ],
+            description: "Test reconstruct voided",
+            idempotencyKey: "idem-rec-3",
+            version: 1
+          }
+        },
+        {
+          journalId,
+          eventType: "JournalVoided",
+          occurredAt: voidedDate,
+          payload: {
+            journalId,
+            reason: "voided",
+            voidedAt: voidedDate.toISOString(),
+            version: 2
+          }
+        }
+      ];
+
+      const journal = Journal.reconstruct(rows);
+
+      expect(journal).not.toBeNull();
+      expect(journal!.status).toBe(JournalStatus.VOIDED);
+    });
+  });
 });

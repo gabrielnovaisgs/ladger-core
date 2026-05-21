@@ -21,7 +21,8 @@ export class Account {
     public readonly name: string,
     public readonly type: AccountType,
     public readonly currency: Currency,
-    private _status: AccountStatus
+    private _status: AccountStatus,
+    private _closedAt?: Date
   ) {}
 
   public static open(
@@ -39,10 +40,15 @@ export class Account {
     return this._status;
   }
 
+  public get closedAt(): Date | undefined {
+    return this._closedAt;
+  }
+
   public close(): void {
     if (this._status === AccountStatus.CLOSED) {
       throw new AccountAlreadyClosedError(this.id);
     }
+    this._closedAt = new Date();
     this._status = AccountStatus.CLOSED;
   }
 }
