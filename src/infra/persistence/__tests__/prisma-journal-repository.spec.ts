@@ -4,6 +4,7 @@ import { makeJournal } from "@/domain/__tests__/factories/journal.factory";
 import { PrismaJournalRepository } from "../prisma-journal-repository";
 import { prisma } from "../prisma";
 import { JournalEventType } from "@/domain/events/journal-events";
+import { JournalId } from "@/domain/model/journal";
 
 beforeEach(async () => {
   await dbClean();
@@ -100,5 +101,21 @@ describe("JournalRepository", () => {
     expect(found!.description).toEqual(journal.description);
     expect(found!.idempotencyKey).toEqual(journal.idempotencyKey);
     expect(found!.lines).toStrictEqual(journal.lines);
+  });
+
+  it("should return null when journal is not found by id", async () => {
+    const repo = new PrismaJournalRepository(prisma);
+
+    const found = await repo.findById(JournalId.generate());
+
+    expect(found).toBeNull();
+  });
+
+  it("should return null when journal is not found by idempotency key", async () => {
+    const repo = new PrismaJournalRepository(prisma);
+
+    const found = await repo.findByIdempotencyKey("non-existing-key");
+
+    expect(found).toBeNull();
   });
 });

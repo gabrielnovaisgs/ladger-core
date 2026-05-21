@@ -156,19 +156,19 @@ accounts
 
 **Mapeamento domínio → persistência:**
 
-- [ ] `Journal` (domínio) ↔ `journal_events` (event store) + `journals` 
+- [x] `Journal` (domínio) ↔ `journal_events` (event store) + `journals` 
       (read model) — o repositório persiste o evento; a projeção escreve 
       o read model (LEDGER-003). Por ora, o repositório escreve apenas 
       em `journal_events`.
-- [ ] `Entry` (domínio) é serializada dentro do payload JSONB do evento 
+- [x] `Entry` (domínio) é serializada dentro do payload JSONB do evento 
       `JournalCreated` — não tem tabela própria no write side.
-- [ ] `Money.amount` (integer em cents no domínio) → `BIGINT` no banco. 
+- [x] `Money.amount` (integer em cents no domínio) → `BIGINT` no banco. 
       Nenhuma conversão de float em nenhum ponto da cadeia.
-- [ ] `JournalId`, `AccountId` (value objects no domínio) → `UUID` no banco.
+- [x] `JournalId`, `AccountId` (value objects no domínio) → `UUID` no banco.
 
 **Idempotência:**
 
-- [ ] `PrismaJournalRepository.save()` verifica `idempotency_keys` antes 
+- [x] `PrismaJournalRepository.save()` verifica `idempotency_keys` antes 
       de persistir. Se a key já existe, retorna o Journal existente sem 
       criar duplicata. Usar `upsert` ou transaction com `SELECT FOR UPDATE`.
 - [x] `expires_at` da idempotency key configurável via parâmetro 
@@ -176,12 +176,12 @@ accounts
 
 **Testes:**
 
-- [ ] Testes de integração usando banco PostgreSQL real via 
-      `docker-compose.test.yml` (sem mocks de banco).
-- [ ] Cada repositório tem testes cobrindo: save, findById, 
+- [x] Testes de integração usando banco PostgreSQL real via 
+      testcontainers (sem mocks de banco).
+- [x] Cada repositório tem testes cobrindo: save, findById, 
       idempotência (salvar duas vezes com mesma key retorna o mesmo Journal), 
       not found (retorna null, não lança exceção).
-- [ ] Tear down limpa as tabelas entre cada teste 
+- [x] Tear down limpa as tabelas entre cada teste 
       (`prisma.$executeRaw('TRUNCATE ...')`).
 
 ---
