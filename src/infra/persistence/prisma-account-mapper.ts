@@ -6,18 +6,17 @@ import {
 import  {  AccountStatus as PrismaAccountStatus } from '@prisma-generated/client';
 import type { Accounts as PrismaAccounts} from '@prisma-generated/client';
 import { Currency } from "@domain/model/money";
-import type { InputJsonValue, JsonObject } from "@prisma-generated/internal/prismaNamespace";
-import type { JsonValue } from "@prisma/client/runtime/client";
 
 
-const statusDommainToPersistenceMap: Record<DomainAccountStatus, PrismaAccountStatus> = {
-    [DomainAccountStatus.ACTIVE]: "ACTIVE",
-    [DomainAccountStatus.CLOSED]: "INACTIVE",
+
+export const statusDommainToPersistenceMap: Record<DomainAccountStatus, PrismaAccountStatus> = {
+    [DomainAccountStatus.ACTIVE]: PrismaAccountStatus.ACTIVE,
+    [DomainAccountStatus.CLOSED]: PrismaAccountStatus.CLOSED,
 }
 
-const statusPersistenceToDomainMap: Record<PrismaAccountStatus, DomainAccountStatus> = {
+export const statusPersistenceToDomainMap: Record<PrismaAccountStatus, DomainAccountStatus> = {
     [PrismaAccountStatus.ACTIVE]: DomainAccountStatus.ACTIVE,
-    [PrismaAccountStatus.INACTIVE]: DomainAccountStatus.CLOSED,
+    [PrismaAccountStatus.CLOSED]: DomainAccountStatus.CLOSED,
 }
 
 export class AccountMapper {

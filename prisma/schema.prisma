@@ -113,5 +113,5 @@ enum AccountType {
 
 enum AccountStatus {
   ACTIVE
-  INACTIVE
+  CLOSED
 }
