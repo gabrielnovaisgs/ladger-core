@@ -15,13 +15,14 @@ datasource db {
 // Write side - event store
 model JournalEvents {
   id         String   @id @default(uuid())
-  journalId  String   @unique @map("journal_id")
+  journalId  String   @map("journal_id")
   eventType  String   @map("event_type")
   payload    Json     @db.JsonB
   metadata   Json     @db.JsonB
   sequence   BigInt   @unique @default(autoincrement())
   occurredAt DateTime @default(now()) @map("occurred_at")
 
+  @@index([journalId, sequence])
   @@map("journal_events")
 }
 
@@ -37,14 +38,14 @@ model IdempotencyKeys {
 // Read side - projections
 
 model Journals {
-  id              String           @id @unique @map("journal_id")
-  description     String           @map("description")
-  status          JournalStatus    @map("status")
-  metadata        Json             @db.JsonB
-  createdAt       DateTime         @map("created_at")
-  postedAt        DateTime         @map("posted_at")
-  voidedAt        DateTime         @map("voided_at")
-  entries         Entries[]
+  id          String        @id @unique @map("journal_id")
+  description String        @map("description")
+  status      JournalStatus @map("status")
+  metadata    Json          @db.JsonB
+  createdAt   DateTime      @map("created_at")
+  postedAt    DateTime?     @map("posted_at")
+  voidedAt    DateTime?     @map("voided_at")
+  entries     Entries[]
 
   @@map("journals")
 }

@@ -9,14 +9,22 @@ export type JournalEntryLine = {
 };
 
 export type JournalCreatedPayload = {
+  journalId: string;
   lines: JournalEntryLine[];
   description: string;
   idempotencyKey: string;
+  occurredAt: string;
   metadata?: Record<string, unknown>;
 };
 
+export enum JournalEventType {
+  JournalCreated = "JournalCreated",
+  JournalPosted = "JournalPosted",
+  JournalVoided = "JournalVoided",
+}
+
 export class JournalCreatedEvent implements IDomainEvent {
-  public readonly eventName = "JournalCreated";
+  public readonly eventName: JournalEventType = JournalEventType.JournalCreated;
   public readonly version = 1;
   public readonly occurredAt: Date;
   public readonly aggregateId: string;
@@ -34,16 +42,18 @@ export class JournalCreatedEvent implements IDomainEvent {
 
   toPayload(): JournalCreatedPayload {
     return {
+      journalId: this.journalId,
       lines: this.lines,
       description: this.description,
       idempotencyKey: this.idempotencyKey,
+      occurredAt: this.occurredAt.toISOString(),
       metadata: this.metadata,
     };
   }
 }
 
 export class JournalPostedEvent implements IDomainEvent {
-  public readonly eventName = "JournalPosted";
+  public readonly eventName = JournalEventType.JournalPosted;
   public readonly occurredAt: Date;
   public readonly aggregateId: string;
   public readonly version = 1;
@@ -61,7 +71,7 @@ export class JournalPostedEvent implements IDomainEvent {
 }
 
 export class JournalVoidedEvent implements IDomainEvent {
-  public readonly eventName = "JournalVoided";
+  public readonly eventName = JournalEventType.JournalVoided;
   public readonly occurredAt: Date;
   public readonly aggregateId: string;
   public readonly version = 1;
