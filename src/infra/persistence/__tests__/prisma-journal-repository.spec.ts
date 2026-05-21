@@ -87,4 +87,18 @@ describe("JournalRepository", () => {
     expect(found!.idempotencyKey).toEqual(journal.idempotencyKey);
     expect(found!.lines).toStrictEqual(journal.lines);
   });
+
+  it("should be able to find a journal by idempotency key", async () => {
+    const journal = makeJournal();
+    const repo = new PrismaJournalRepository(prisma);
+    await repo.save(journal);
+
+    const found = await repo.findByIdempotencyKey(journal.idempotencyKey);
+
+    expect(found).not.toBeNull();
+    expect(found!.id.value).toEqual(journal.id.value);
+    expect(found!.description).toEqual(journal.description);
+    expect(found!.idempotencyKey).toEqual(journal.idempotencyKey);
+    expect(found!.lines).toStrictEqual(journal.lines);
+  });
 });
