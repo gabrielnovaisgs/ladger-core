@@ -29,7 +29,18 @@ export default defineConfig({
     coverage: {
       provider: 'v8',
       include: ['src/**/*'],
-      exclude: ['node_modules', 'dist', '**.d.ts'],
+      exclude: ['node_modules', 'dist', '**.d.ts',
+        "src/infra/persistence/__tests__/**/**",
+        "src/domain/__tests__/**/**",
+        "src/infra/infra-setup-test.ts",
+        "src/infra/env.ts"
+      ],
+      thresholds:{
+        lines: 90,
+        statements: 90,
+        functions: 90,
+        branches: 90
+      }
     },
     environment: 'node',
     globals: true,

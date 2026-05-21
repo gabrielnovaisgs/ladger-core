@@ -10,15 +10,6 @@ export abstract class InfraError extends Error {
   }
 }
 
-// infra-errors.ts
-export class DatabaseConnectionError extends InfraError {
-  readonly code = "DATABASE_CONNECTION_ERROR";
-
-  constructor(originalError: Error) {
-    super("Failed to connect to the database", { originalError });
-  }
-}
-
 export class EnvironmentError extends InfraError {
   readonly code = "ENVIRONMENT_ERROR";
 
