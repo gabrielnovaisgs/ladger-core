@@ -4,7 +4,7 @@ import { makeAccount, makeAccountId } from "@/domain/__tests__/factories/account
 import { PrismaAccountRepository } from "./prisma-account-repository";
 import { prisma } from "./prisma";
 import { AccountStatus } from "@domain/model/account";
-import { statusPersistenceToDomainMap } from "./prisma-account-mapper";
+import { STATUS_PERSISTENCE_TO_DOMAIN_MAP } from "./prisma-account-mapper";
 
 beforeEach(async () => {
   await dbClean();
@@ -25,7 +25,7 @@ describe("PrismaAccountRepository", () => {
     expect(saved!.name).toEqual(account.name);
     expect(saved!.type).toEqual(account.type);
     expect(saved!.currency).toEqual(account.currency);
-    expect(saved!.status).toEqual(statusPersistenceToDomainMap[account.status]);
+    expect(saved!.status).toEqual(STATUS_PERSISTENCE_TO_DOMAIN_MAP[account.status]);
     expect(saved!.closedAt).toBeNull();
   });
 

@@ -9,19 +9,19 @@ import { Currency } from "@domain/model/money";
 
 
 
-export const statusDommainToPersistenceMap: Record<DomainAccountStatus, PrismaAccountStatus> = {
+export const STATUS_DOMAIN_TO_PERSISTENCE_MAP: Record<DomainAccountStatus, PrismaAccountStatus> = {
     [DomainAccountStatus.ACTIVE]: PrismaAccountStatus.ACTIVE,
     [DomainAccountStatus.CLOSED]: PrismaAccountStatus.CLOSED,
 }
 
-export const statusPersistenceToDomainMap: Record<PrismaAccountStatus, DomainAccountStatus> = {
+export const STATUS_PERSISTENCE_TO_DOMAIN_MAP: Record<PrismaAccountStatus, DomainAccountStatus> = {
     [PrismaAccountStatus.ACTIVE]: DomainAccountStatus.ACTIVE,
     [PrismaAccountStatus.CLOSED]: DomainAccountStatus.CLOSED,
 }
 
 export class AccountMapper {
     static toDomain(row: PrismaAccounts): DomainAccount {
-        const domainStatus = statusPersistenceToDomainMap[row.status];
+        const domainStatus = STATUS_PERSISTENCE_TO_DOMAIN_MAP[row.status];
 
         return DomainAccount.open(
             row.name,
@@ -35,7 +35,7 @@ export class AccountMapper {
 
 
     static toPersistence(account: DomainAccount): PrismaAccounts {
-        const persistenceStatus = statusDommainToPersistenceMap[account.status];
+        const persistenceStatus = STATUS_DOMAIN_TO_PERSISTENCE_MAP[account.status];
         return {
             id: account.id.value,
             name: account.name,
